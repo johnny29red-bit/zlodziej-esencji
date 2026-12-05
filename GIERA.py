@@ -14,7 +14,7 @@ PUNKTY = {
 }
 
 OBRAZ = Image.open("Mapa.cayo.jpg").convert("RGB")
-OBRAZ = OBRAZ.resize((600, round(OBRAZ.height * 600 / OBRAZ.width)))
+OBRAZ = OBRAZ.resize((800, round(OBRAZ.height * 80 / OBRAZ.width)))
 
 rysunek = ImageDraw.Draw(OBRAZ)
 czcionka = ImageFont.load_default(size=24)
