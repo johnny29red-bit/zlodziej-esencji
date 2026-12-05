@@ -1,12 +1,27 @@
 import time
 import streamlit as st
+from PIL import ImageDraw, ImageFont
 from PIL import Image
 from streamlit_image_coordinates import streamlit_image_coordinates
 
 st.set_page_config(layout="wide")
 
-OBRAZ = Image.open("Mapa.cayo.jpg")
-SZEROKOSC_ORYGINALU = OBRAZ.size[0]
+PUNKTY = {
+    "1": (95, 484),
+    "2": (435, 159),
+    "3": (535, 54),
+    "4": (475, 454),
+}
+
+OBRAZ = Image.open("Mapa.cayo.jpg").convert("RGB")
+OBRAZ = OBRAZ.resize((600, round(OBRAZ.height * 600 / OBRAZ.width)))
+
+rysunek = ImageDraw.Draw(OBRAZ)
+czcionka = ImageFont.load_default(size=24)
+
+for numer, (px, py) in PUNKTY.items():
+    rysunek.ellipse((px - 18, py - 18, px + 18, py + 18), fill="crimson")
+    rysunek.text((px, py), numer, fill="white", font=czcionka, anchor="mm")
 
 st.markdown(
     """
@@ -25,13 +40,6 @@ st.markdown(
     unsafe_allow_html=True,
 )
 
-OBSZARY = {
-    "1": (165, 165, 255, 240),
-    "2": (590, 170, 690, 250),
-    "3": (350, 340, 490, 450),
-    "4": (570, 620, 680, 710),
-}
-
 WEJSCIA = {
     "1": "Furtka",
     "2": "Mur",
@@ -47,7 +55,6 @@ SMIERCI_NA_STARCIE = {
         "Dusisz się w smrodzie.\nZgon."
     ),
 }
-
 
 def pisz(tekst):
     placeholder = st.empty()
