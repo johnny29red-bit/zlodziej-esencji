@@ -7,7 +7,7 @@ from streamlit_image_coordinates import streamlit_image_coordinates
 st.set_page_config(layout="wide")
 
 PUNKTY = {
-    "1": (95, 484),
+    "1": (70, 600),
     "2": (435, 159),
     "3": (535, 54),
     "4": (475, 454),
